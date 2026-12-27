@@ -1,6 +1,6 @@
 # Send one fixed preview request to the running Char editor. No new Unity process.
 [CmdletBinding()]
-param([switch]$NoWait, [ValidateSet("Eyes","Studio","ExpressionDraft","Expressions","SideLights","Ada","AdaFilm","HairChecks","HairFilm","AdaExpressionChecks","AdaExpressions","AdaChecks","AdaBlueRed","FaceShadows")][string]$Motion, [ValidateRange(5,600)][int]$TimeoutSeconds=120)
+param([switch]$NoWait, [ValidateSet("Eyes","Studio","ExpressionDraft","Expressions","SideLights","Ada","AdaFilm","HairChecks","HairFilm","AdaExpressionChecks","AdaExpressions","AdaChecks","AdaBlueRed","FaceShadows","ExpressionPanel")][string]$Motion, [ValidateRange(5,600)][int]$TimeoutSeconds=120)
 $ErrorActionPreference = 'Stop'
 $root = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
 if (!(Test-Path -LiteralPath (Join-Path $root 'Temp\UnityLockfile'))) {
@@ -15,7 +15,7 @@ $temp = Join-Path $dir ($id+'.tmp')
 try {
     if ($Motion) {
         if (Test-Path -LiteralPath $request) { throw 'A preview request is pending.' }
-        $view=@('Eyes','Studio','ExpressionDraft','Expressions','SideLights','Ada','AdaFilm','HairChecks','HairFilm','AdaExpressionChecks','AdaExpressions','AdaChecks','AdaBlueRed','FaceShadows') | Where-Object { $_ -eq $Motion }
+        $view=@('Eyes','Studio','ExpressionDraft','Expressions','SideLights','Ada','AdaFilm','HairChecks','HairFilm','AdaExpressionChecks','AdaExpressions','AdaChecks','AdaBlueRed','FaceShadows','ExpressionPanel') | Where-Object { $_ -eq $Motion }
         [IO.File]::WriteAllText((Join-Path $dir 'motion'),"$id $view")
     }
     [IO.File]::WriteAllText($temp,$id)

@@ -77,6 +77,7 @@ namespace Char.Rendering.Editor
                 else if (motion==id+" AdaExpressions") AdaBuilder.Expressions();
                 else if (motion==id+" AdaBlueRed") AdaBuilder.BlueRed();
                 else if (motion==id+" FaceShadows") { LiNuoBuilder.FaceChecks(); AdaBuilder.FaceChecks(); }
+                else if (motion==id+" ExpressionPanel") ExpressionWindow.Open();
                 else LiNuoBuilder.RenderPreviews();
                 Finish(id, "DONE");
             }
