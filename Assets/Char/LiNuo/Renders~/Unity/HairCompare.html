@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>梨诺 · 发丝与光影对照</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--paper:#faf7f1;--ink:#382d29;--soft:#786861;--line:#e4d8ce;--brown:#7d4437}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Microsoft YaHei","PingFang SC",sans-serif}
+main{width:min(1200px,94%);margin:auto;padding:20px 0 34px}
+header,nav,.row,.movieNote{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header{margin-bottom:16px}
+h1{font-weight:600;letter-spacing:.03em;font-size:clamp(20px,2.5vw,30px);margin:0}
+h2,.label{font-size:15px;margin:0;font-weight:600}
+p{color:var(--soft);font-size:14px;margin:10px 0}
+button{color:inherit;background:transparent;border:1px solid var(--line);font:inherit;font-size:14px;border-radius:9px;padding:9px 14px;cursor:pointer;min-height:42px}
+button:enabled:hover{border-color:var(--brown);background:#f3e6da}
+button[aria-pressed=true],button[aria-pressed=true]:enabled:hover{background:var(--brown);color:#fffaf4;border-color:transparent}
+button:disabled{opacity:.46;cursor:not-allowed}
+button:focus-visible,a:focus-visible,#stage:focus-within{outline:3px solid #267197;outline-offset:4px}
+a{color:var(--brown);text-underline-offset:4px}
+[hidden]{display:none!important}
+#still{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,32%);align-items:center;gap:clamp(24px,4vw,70px);max-width:calc(77vh + 450px);margin:auto}
+#stage{position:relative;aspect-ratio:8/9;width:min(100%,max(520px,77vh));margin:auto;overflow:hidden;border-radius:16px;background:#393f4b;box-shadow:0 12px 30px #50311f16;--split:46%;touch-action:pan-y;user-select:none;cursor:ew-resize}
+#stage img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#left{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#handle{position:absolute;background:#fffaf5;top:0;bottom:0;left:var(--split);width:2px;transform:translateX(-50%);box-shadow:0 0 4px #0005;pointer-events:none}
+#handle:after{content:"‹ ›";white-space:pre;position:absolute;top:54%;left:50%;transform:translate(-50%,-50%);border-radius:100%;width:40px;height:40px;text-align:center;font:600 23px/37px Georgia,serif;background:#fffcf6;color:#63392d;box-shadow:0 1px 10px #23151047}
+.badge{position:absolute;top:13px;left:13px;padding:5px 10px;color:#fffaf1;background:#251d1cba;font-size:13px;border-radius:7px;pointer-events:none}
+.badge:last-child{right:13px;left:auto}
+#slider{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+#frameTitle{font:normal 32px/1.1 Georgia,serif;color:var(--brown);font-variant-numeric:tabular-nums}
+#frames{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:16px 0}
+#frames button{font-variant-numeric:tabular-nums;padding:8px}
+#versions{display:grid;gap:7px;margin:12px 0}
+#versions button{text-align:left}
+aside section+section{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+#hint{min-height:3.2em}
+#tools button{padding:8px 11px}
+video{width:100%;max-height:79vh;display:block;background:#29272d;border-radius:15px}
+.movieNote{margin-top:8px;font-size:14px}
+#status{color:#97451d}
+@media(max-width:800px){
+main{width:min(94%,620px);padding-top:14px}
+#still{display:flex;flex-direction:column;gap:18px}
+#stage{width:min(100%,73vh)}
+aside{width:100%}nav button{padding:7px 11px;min-height:38px}
+#frames{margin:10px 0}
+aside section+section{margin-top:14px;padding-top:12px}
+#frameTitle{font-size:26px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>梨诺 · 发丝与光影</h1>
+<nav aria-label="查看方式">
+<button id="stillTab" aria-pressed="true" aria-controls="still">同帧对照</button>
+<button id="filmTab" aria-pressed="false" aria-controls="film">转光视频</button>
+</nav>
+</header>
+<section id="still" aria-label="同帧对照">
+<div id="stage">
+<img id="right" alt="新版" src="Hair/000-After.png" draggable="false">
+<img id="left" alt="旧版" src="Hair/000-Before.png" draggable="false">
+<div id="handle" aria-hidden="true"></div>
+<input id="slider" type="range" min="0" max="100" value="46" aria-label="左侧版本显示比例" aria-describedby="help">
+<span id="leftName" class="badge">旧版</span><span class="badge">新版</span>
+</div>
+<aside>
+<section>
+<div class="row"><h2>选择光照帧</h2><span id="frameTitle">000</span></div>
+<div id="frames" role="group" aria-label="帧号"></div>
+<p>镜头固定，主光转动。留意发顶高光的移动，以及刘海在眉弓和鼻梁附近投下的阴影。</p>
+</section>
+<section>
+<h2>左侧版本</h2>
+<div id="versions" role="group" aria-label="左侧版本">
+<button data-version="Before" aria-pressed="true">旧版</button>
+<button data-version="NoLocal" aria-pressed="false">新版 · 关闭局部发影</button>
+<button data-version="NoStrands" aria-pressed="false">新版 · 关闭发束细节与色阶</button>
+</div>
+<p id="hint" aria-live="polite"></p>
+<p>第 000 和 048 帧可单独检查局部发影与发束细节。</p>
+</section>
+<section>
+<div class="row" id="tools"><button data-pos="100">仅左图</button><button data-pos="50">居中对照</button><button data-pos="0">仅右图</button></div>
+<p id="help">用鼠标或手指左右拖动图片。键盘按 Tab 选中图片后，用方向键微调，Home 和 End 查看完整单幅。</p>
+<p role="status" id="status"></p>
+</section>
+</aside>
+</section>
+<section id="film" aria-label="转光视频" hidden>
+<video controls playsinline preload="none" id="video" src="LiNuo-Hair-Compare.mp4"></video>
+<div class="movieNote"><p>左侧旧版，右侧新版。两侧使用相同机位和光照变化。</p><a href="LiNuo-Hair-Compare.mp4">单独打开视频</a></div>
+</section>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const frames=['000','016','048','090','143','204','240'];
+const descriptions={
+ Before:['旧版','对照两代材质。右侧始终显示新版。'],
+ NoLocal:['关闭局部发影','其余材质设置相同。观察额头及发束之间的局部阴影。'],
+ NoStrands:['关闭发束细节与色阶','保留局部发影，关闭发束细节、额外窄亮带和色阶。留意发顶和发梢的明暗层次。']
+};
+const stage=$('stage'),slider=$('slider'),versions=[...document.querySelectorAll('[data-version]')];
+let frame='000',version='Before',revision=0;
+function setSplit(x){
+ slider.value=Math.round(Math.max(0,Math.min(100,x)));
+ stage.style.setProperty('--split',slider.value+'%');
+ slider.setAttribute('aria-valuetext','左侧占 '+slider.value+'%');
+ $('leftName').hidden=+slider.value<30;
+ stage.lastElementChild.hidden=+slider.value>84;
+}
+function pointer(e){
+ const r=stage.getBoundingClientRect();
+ setSplit((e.clientX-r.left)*100/r.width);
+}
+stage.onpointerdown=e=>{
+ if(!e.isPrimary||e.button!==0)return;
+ slider.focus({preventScroll:true});
+ stage.setPointerCapture(e.pointerId);
+ pointer(e);
+};
+stage.onpointermove=e=>{if(stage.hasPointerCapture(e.pointerId))pointer(e)};
+slider.oninput=()=>setSplit(+slider.value);
+for(const b of document.querySelectorAll('[data-pos]'))b.onclick=()=>setSplit(+b.dataset.pos);
+setSplit(46);
+function preview(url){
+ return new Promise((ok,no)=>{
+  const img=new Image();
+  img.onload=()=>ok(url);
+  img.onerror=()=>no(url);
+  img.src=url;
+ });
+}
+async function select(nextFrame,nextVersion){
+ const id=++revision;
+ const extra=nextFrame==='000'||nextFrame==='048';
+ if(!extra)nextVersion='Before';
+ const base='Hair/'+nextFrame+'-';
+ $('status').textContent='正在读取同帧图片…';
+ try{
+  const [left,right]=await Promise.all([preview(base+nextVersion+'.png'),preview(base+'After.png')]);
+  if(id!==revision)return;
+  frame=nextFrame;version=nextVersion;
+  $('left').src=left;
+  $('right').src=right;
+  $('left').alt=$('leftName').textContent=descriptions[version][0];
+  $('frameTitle').textContent=frame;
+  $('hint').textContent=descriptions[version][1];
+  for(const b of $('frames').children)b.setAttribute('aria-pressed',String(frame===b.textContent));
+  for(const b of versions){
+   b.disabled=!extra&&b.dataset.version!=='Before';
+   b.setAttribute('aria-pressed',String(version===b.dataset.version));
+  }
+  $('status').textContent='';
+ }catch(url){
+  if(id===revision)$('status').textContent='未能读取 '+url+'。请保留同目录下的 Hair 文件夹。';
+ }
+}
+for(const f of frames){
+ const b=document.createElement('button');
+ b.textContent=f;b.onclick=()=>select(f,version);$('frames').appendChild(b);
+}
+for(const b of versions)b.onclick=()=>select(frame,b.dataset.version);
+function displayFilm(on){
+ $('still').hidden=on;
+ $('film').hidden=!on;
+ $('stillTab').setAttribute('aria-pressed',String(!on));
+ $('filmTab').setAttribute('aria-pressed',String(on));
+ if(!on)$('video').pause();
+}
+$('stillTab').onclick=()=>displayFilm(false);
+$('filmTab').onclick=()=>displayFilm(true);
+select(frame,version);
+</script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: M09_Cloth2
+  m_Shader: {fileID: 4800000, guid: 09c24d8738fd4bf1899bb138031a1ad3, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: 2000
+  stringTagMap:
+    RenderType: Opaque
+  disabledShaderPasses: []
+  m_LockedProperties:
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BaseMap:
+        m_Texture: {fileID: 2800000, guid: 60037b49bc2c5dbeaf30acd4002a23b6, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DetailMap:
+        m_Texture: {fileID: 2800000, guid: aaabef4f0fa35ddf8c41af0ec5c9904a, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _PackedMap:
+        m_Texture: {fileID: 2800000, guid: 81e4c86d3dbc57798c7c1fc466853a1a, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MatCap:
+        m_Texture: {fileID: 2800000, guid: 98bfd6ebf7a458ba99a47cdef9a90c15, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SpecMask:
+        m_Texture: {fileID: 2800000, guid: 232c2f6c242c57bd9fdde323c9a10d02, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _InkWidth: 1.1
+    - _Part: 0
+    - _NormalStrength: 1.12
+    - _Metallic: 0.95
+    - _Gloss: 1.08
+    - _Specular: 1.03
+    - _Occlusion: 0.8
+    - _Reflection: 0.65
+    - _Studio: 1.16
+    - _Sheen: 0.47
+    - _Threshold: 0.2
+    - _Softness: 0.26
+    - _ReceiveShadow: 0.83
+    - _Ambient: 0.49
+    - _Fill: 0.32
+    - _Rim: 0.058
+    - _Contour: 0.49
+    - _SDFBias: 0
+    - _SDFFeather: 0.035
+    - _FlipSDF: 0
+    - _Parallax: 0.052
+    - _EyeLight: 0.59
+    - _BandWidth: 0.19
+    - _BandShift: 0.04
+    - _FringeFade: 0.68
+    - _SideLimit: 0.42
+    - _UseAlpha: 0
+    - _Cutoff: 0
+    - _Opacity: 1
+    - _Cull: 0
+    - _SrcBlend: 1
+    - _DstBlend: 0
+    - _ZWrite: 1
+    - _SphereGain: 0.3
+    - _Pearl: 0
+    - _Iridescence: 0
+    m_Colors:
+    - _BaseColor: {r: 0.8, g: 0.85, b: 0.935, a: 1}
+    - _ShadeColor: {r: 0.38, g: 0.425, b: 0.51, a: 1}
+  m_BuildTextureStacks: []

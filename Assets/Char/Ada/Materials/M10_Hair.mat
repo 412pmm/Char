@@ -1,0 +1,110 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: M10_Hair
+  m_Shader: {fileID: 4800000, guid: 09c24d8738fd4bf1899bb138031a1ad3, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: 2501
+  stringTagMap:
+    RenderType: Transparent
+  disabledShaderPasses: []
+  m_LockedProperties:
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BaseMap:
+        m_Texture: {fileID: 2800000, guid: 245df3124c12513dbf9e672cb226ebe7, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DetailMap:
+        m_Texture: {fileID: 2800000, guid: 5546671c7d2f5e308882c2d43e92ab63, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _PackedMap:
+        m_Texture: {fileID: 2800000, guid: fd695f87f23c54be9d3448b27c3c2daa, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _StrandMap:
+        m_Texture: {fileID: 2800000, guid: f1807fa356ca5e5f90cfcb2026798d96, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _StrandLines:
+        m_Texture: {fileID: 2800000, guid: d5bed8aeebbb56ff8dba5458ba99d063, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _TransmissionMap:
+        m_Texture: {fileID: 2800000, guid: 5e1e51d50d005854934b3d2df6151575, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _HairRamp:
+        m_Texture: {fileID: 2800000, guid: 9b5c134cd83d5e01a71d6a8f82ebc76e, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MatCap:
+        m_Texture: {fileID: 2800000, guid: 216632cd678b57f29fd73230ac02683a, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _HairWriteBit: 8
+    - _RootShade: 0.82
+    - _InkWidth: 1.09
+    - _Part: 3
+    - _NormalStrength: 0.54
+    - _Metallic: 0.95
+    - _Gloss: 0.97
+    - _Specular: 0.335
+    - _Occlusion: 0.18
+    - _Reflection: 1.32
+    - _Studio: 1.35
+    - _Sheen: 1.15
+    - _Threshold: -0.07
+    - _Softness: 0.42
+    - _ReceiveShadow: 0.12
+    - _Ambient: 0.46
+    - _Fill: 0.16
+    - _Rim: 0.07
+    - _Contour: 0.32
+    - _SDFBias: 0
+    - _SDFFeather: 0.035
+    - _FlipSDF: 0
+    - _Parallax: 0.052
+    - _EyeLight: 0.59
+    - _BandWidth: 0.19
+    - _BandShift: -0.035
+    - _FringeFade: 0.56
+    - _SideLimit: 0.28
+    - _UseAlpha: 0
+    - _Cutoff: 0
+    - _Opacity: 1
+    - _Cull: 0
+    - _SrcBlend: 5
+    - _DstBlend: 10
+    - _ZWrite: 1
+    - _StrandDetail: 1
+    - _LineDensity: 0.68
+    - _CrownBand: 0.33
+    - _HairRampWeight: 0.155
+    - _SphereGain: 0.53
+    - _HairShadowStrength: 0.6
+    - _HairBias: 1.53
+    - _HairSoftness: 0.43
+    m_Colors:
+    - _BaseColor: {r: 1.086, g: 1.086, b: 1.09, a: 1}
+    - _ShadeColor: {r: 0.71, g: 0.701, b: 0.702, a: 1}
+    - _HairShadowColor: {r: 0.66, g: 0.68, b: 0.71, a: 1}
+    - _HairBackTint: {r: 0.59, g: 0.68, b: 0.78, a: 1}
+    - _HairHighlight: {r: 1.0, g: 0.935, b: 0.78, a: 1}
+  m_BuildTextureStacks: []

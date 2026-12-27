@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>梨诺与阿达希尔 · 刘海投影对照</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--accent:#ffceb2;--ink:#f7f5f1;--quiet:#bdc2cc;--edge:#ffffff24;--bg:#16191f}
+:root[data-actor=Ada]{--accent:#aee0ec}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Microsoft YaHei","PingFang SC",sans-serif}
+main{width:min(94%,1270px);margin:auto;padding:clamp(16px,3vh,40px) 0}
+header,.bar,.line,nav,.links{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+header,.bar,.line{justify-content:space-between}
+header{padding-bottom:16px;border-bottom:1px solid var(--edge)}
+h1{font-size:clamp(22px,2.5vw,32px);font-weight:550;letter-spacing:.04em;margin:0}
+small{color:var(--accent);font-size:12px;letter-spacing:.16em}
+button,a{font:inherit;color:inherit;touch-action:manipulation}
+button{background:#ffffff04;border:1px solid var(--edge);border-radius:9px;cursor:pointer;padding:8px 16px}
+button:hover{border-color:var(--accent)}
+button[aria-pressed=true]{color:#16191f;background:var(--accent);border-color:var(--accent);font-weight:600}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:5px}
+a:hover{text-decoration:none}
+.bar{margin:18px 0 14px}
+.bar button{font-size:14px}
+#stage{--cut:44%;position:relative;aspect-ratio:2.18;overflow:hidden;isolation:isolate;border-radius:14px;background:#303742;user-select:none}
+#stage.full{aspect-ratio:1280/790;width:min(100%,106.94vh);margin:auto}
+#crop{position:absolute;inset:0;pointer-events:none}
+#stage img{position:absolute;top:0;left:0;width:200%;height:100%;max-width:none;display:block;object-fit:fill}
+#stage .after{left:-100%}
+#stage .before{clip-path:inset(0 calc(100% - var(--origin) - var(--cut-frac)) 0 0)}
+#stage input{appearance:none;position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:ew-resize;touch-action:pan-y;margin:0}
+input::-webkit-slider-thumb{appearance:none;width:1px;height:100%}
+input::-moz-range-thumb{width:1px;border:0;height:100%}
+#handle{position:absolute;top:0;left:var(--cut);bottom:0;width:2px;background:#fff;box-shadow:0 0 8px #15192099;transform:translateX(-50%);pointer-events:none}
+#handle::after{content:'‹  ›';white-space:pre;position:absolute;left:50%;top:83%;transform:translate(-50%,-50%);border-radius:50%;width:44px;line-height:44px;font:bold 24px/44px Georgia;text-align:center;color:#151920;background:#fff;box-shadow:0 2px 12px #0004}
+#stage[data-side] #handle{display:none}
+.tag{position:absolute;top:16px;left:18px;line-height:2.2;font-size:13px;letter-spacing:.03em;border-radius:7px;background:#131519c9;padding:0 12px}
+.tag.new{left:auto;right:18px;color:var(--accent)}
+#stage[data-side=old] .new,#stage[data-side=new] .old{display:none}
+:focus-visible,#stage:focus-within{outline:3px solid var(--accent);outline-offset:4px}
+.line{margin:14px 0 20px}
+#note{margin:0;color:var(--quiet)}
+.line button{padding:6px 12px;font-size:14px}
+footer{padding-top:15px;border-top:1px solid var(--edge);color:var(--quiet);font-size:14px}
+.links{gap:16px 26px}
+footer p{margin:.65em 0}
+@media(max-width:760px){nav{gap:6px}button,.bar button,.line button{padding:7px 9px;font-size:13px}.tag{top:8px;left:8px;font-size:11px;padding:0 8px}.tag.new{right:8px}#handle::after{width:30px;font:600 17px/30px Georgia}.bar{margin-top:10px}#stage{border-radius:8px}.line{margin-top:10px}#note{font-size:14px}}
+</style></head>
+<body><main>
+<header>
+<div><small>UNITY URP　/　面部特写</small><h1>刘海投影对照</h1></div>
+<nav id="actors" aria-label="角色"><button data-key="LiNuo" aria-pressed="true">梨诺</button><button data-key="Ada" aria-pressed="false">阿达希尔</button></nav>
+</header>
+<div class="bar">
+<nav id="lights" aria-label="机位与光线">
+<button data-key="Angle" aria-pressed="true">侧脸</button><button data-key="Front" aria-pressed="false">正面</button><button data-key="Reverse" aria-pressed="false">反向侧光</button><button data-key="Rim" aria-pressed="false">逆光</button>
+</nav>
+<button id="zoom" aria-pressed="true">放大眉眼</button>
+</div>
+<div id="stage">
+<div id="crop"><img class="after" alt="优化后"><img class="before" alt="优化前"></div>
+<span class="tag old">优化前</span><span class="tag new">优化后</span>
+<div id="handle"></div>
+<input id="wipe" type="range" min="0" max="100" step="0.1" value="44" aria-label="拖动分界线，左侧优化前，右侧优化后">
+</div>
+<div class="line">
+<nav id="modes" aria-label="对比方式"><button data-key="100">只看优化前</button><button data-key="44" aria-pressed="true">拖动对比</button><button data-key="0">只看优化后</button></nav>
+<p id="note" aria-live="polite"></p>
+</div>
+<footer>
+<div class="links"><a id="original" target="_blank" rel="noopener">同机位对照原图 ↗</a><a id="reference" target="_blank" rel="noopener">游戏参考图 ↗</a><a id="reels">表情与蓝红光录屏 →</a></div>
+<p>每组使用相同的模型、相机和灯光。拖动分界线，或选中画面后按左右方向键微调。游戏参考图的姿势和光线与棚拍有差别。</p>
+</footer>
+</main>
+<script>
+const byId=id=>document.getElementById(id);
+const stage=byId("stage"),wipe=byId("wipe"),crop=byId("crop");
+const notes={
+ LiNuo:{Angle:"看眉心发尖下方的暖棕短影，以及眼尾的细碎投影。",Front:"看眉间相邻的几束刘海，投影之间仍有透光的缝隙。",Reverse:"看发梢下方的影子如何随侧光偏移。",Rim:"逆光时短影减淡，眉毛与眼中星形高光仍清晰。"},
+ Ada:{Angle:"看横跨鼻梁的长刘海和眼角两侧的碎发投影。",Front:"看银发尖端下的灰棕短影，眼白处的阴影较浅。",Reverse:"看光线换边后两侧鬓发投影的变化。",Rim:"看背光一侧的发影与面部明暗交界。"}
+};
+let actor="LiNuo",shot="Angle",zoom=true,scale=1,offset=0;
+function mark(id,key){byId(id).querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.key===key)))}
+function bind(id,fn){byId(id).querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>fn(b.dataset.key)))}
+function split(){
+ const p=Number(wipe.value);
+ stage.style.setProperty("--cut",p+"%");
+ stage.style.setProperty("--cut-frac",(p*.5/scale)+"%");
+ if(p===0 || p===100) stage.dataset.side=p===0?"new":"old"; else delete stage.dataset.side;
+ mark("modes",String(p===0 || p===100?p:44));
+ wipe.setAttribute("aria-valuetext","优化前占 "+Math.round(p)+"%");
+}
+function layout(){
+ const ada=actor==="Ada";
+ const w=zoom?(shot==="Rim"?750:shot==="Reverse"?890:1010):1280;
+ const h=zoom?w/2.18:790;
+ const x=zoom?Math.max(0,Math.min(1280-w,640-w/2+(shot==="Angle"?(ada?-40:78):shot==="Reverse"?-54:0))):0;
+ const y=zoom?Math.min(790-h,(shot==="Rim"?390:shot==="Reverse"?432:ada?450:425)-h/2):0;
+ scale=1280/w;offset=x/1280;
+ stage.classList.toggle("full",!zoom);
+ byId("zoom").setAttribute("aria-pressed",String(zoom));
+ crop.style.width=100*scale+"%";crop.style.height=79000/h+"%";
+ crop.style.left=(-100*x/w)+"%";crop.style.top=(-100*y/h)+"%";
+ stage.style.setProperty("--origin",50*offset+"%");
+ split();
+}
+function select(){
+ const base="../"+actor+"/Renders~/Unity/";
+ const url=base+actor+"-Shadow-"+shot+".png";
+ document.documentElement.dataset.actor=actor;
+ crop.querySelectorAll("img").forEach(im=>im.src=url);
+ byId("note").textContent=notes[actor][shot];
+ byId("original").href=url;
+ byId("reference").href=actor==="LiNuo"?(shot==="Front"?"../LiNuo/ReferencePicture/LiNuo/屏幕截图 2026-12-27 134843.png":"../LiNuo/ReferencePicture/LiNuo/ENDFIELD_SHARE_1798350825.png"):"../Ada/AdaXier/屏幕截图 2026-12-27 185501.png";
+ byId("reels").href=base+"Expressions.html";
+ mark("actors",actor);mark("lights",shot);layout();
+}
+bind("actors",k=>{actor=k;select()});bind("lights",k=>{shot=k;select()});
+bind("modes",k=>{wipe.value=k;split()});
+byId("zoom").addEventListener("click",()=>{zoom=!zoom;layout()});
+wipe.addEventListener("input",split);select();
+</script>
+</body></html>

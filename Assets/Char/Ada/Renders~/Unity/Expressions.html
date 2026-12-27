@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>阿达希尔 · 表情与光照</title>
+<style>
+:root{color-scheme:dark;--ink:#e9f2fa;--bg:#0d141d;--sub:#abc0d0;--accent:#8fdedf;--line:#394656;--panel:#1d2936}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Microsoft YaHei UI","Microsoft YaHei",sans-serif}
+main{max-width:1540px;margin:auto;padding:clamp(16px,2.2vw,36px) clamp(14px,3.4vw,62px) 60px}
+header,.row,nav,.toolbar,.timeline,.options{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,.row,.toolbar{justify-content:space-between}
+header{margin-bottom:18px}
+h1,h2{margin:0;line-height:1.4;font-weight:600;letter-spacing:.025em}
+h1{font-size:clamp(23px,2.45vw,36px)}
+h2{font-size:clamp(19px,1.75vw,24px)}
+nav{gap:18px;font-size:14px}
+small,p{color:var(--sub);font-size:14px}
+p{margin:8px 0 14px}
+a{color:var(--accent);text-underline-offset:4px;text-decoration:none}
+a:hover{text-decoration:underline}
+output,small,.digits{font-variant-numeric:tabular-nums}
+button,select,input{accent-color:var(--accent);font:inherit;cursor:pointer}
+button,select{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;min-height:38px;padding:6px 13px;font-size:14px}
+button:hover:not(:disabled),select:hover:not(:disabled){border-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+button[aria-pressed=true],#play{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+button:disabled,input:disabled,select:disabled{opacity:.45;cursor:default}
+#deck{margin:auto;max-width:clamp(710px,calc((100vh - 262px) * 2.4),100%)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+figure{position:relative;margin:0;min-width:0}
+img,video{display:block;width:100%;border-radius:10px;background:var(--panel);object-fit:contain}
+video{aspect-ratio:var(--aspect,6/5);cursor:pointer}
+figcaption,.tag{position:absolute;left:12px;top:12px;padding:4px 10px;background:#0b101de0;color:#fbfdff;border-radius:6px;pointer-events:none;font-size:13px}
+figcaption:before{content:"";display:inline-block;vertical-align:.09em;background:#ffe4bf;width:9px;height:9px;border-radius:50%;margin-right:7px}
+figure+figure figcaption:before{background:linear-gradient(90deg,#72c0ff 50%,#ff8084 50%)}
+.timeline{gap:14px;flex-wrap:nowrap;margin:12px 0 8px}
+input[type=range]{margin:0;height:26px;min-width:0}
+#time{flex:1}
+#read{color:var(--accent);font-size:14px;min-width:135px;text-align:right;white-space:nowrap}
+#tools,.options{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#play{min-width:94px;font-weight:600}
+#notice{color:#ffd6ac}
+#notice:empty{display:none}
+.keyframes{margin:26px 0 0;border-top:1px solid var(--line);padding-top:22px}
+.keyframes h2{font-size:19px}
+.options{margin-top:13px}
+#poses small{margin-left:9px;font-size:12px;color:inherit;opacity:.72}
+#poses button,#tabs button{border-radius:18px}
+.stills{margin-top:38px;padding-top:24px;border-top:1px solid var(--line)}
+#layers{--x:42%;position:relative;max-width:960px;margin:auto;cursor:ew-resize;touch-action:pan-y;user-select:none;overflow:hidden;border-radius:10px}
+#layers img{aspect-ratio:6/5;pointer-events:none}
+#before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+#layers:after{content:"";position:absolute;top:0;bottom:0;left:var(--x);width:2px;background:#fff;box-shadow:0 0 6px #0006;pointer-events:none}
+#right{left:auto;right:12px}
+#handle{position:absolute;background:#fff;color:#20212c;left:var(--x);top:50%;transform:translate(-50%,-50%);z-index:1;border-radius:50%;font:700 18px/1 sans-serif;padding:7px}
+#split{display:block;width:100%;margin:12px auto;max-width:960px}
+footer{margin:26px auto 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13px}
+@media(max-width:760px){
+  header{margin-bottom:12px}
+  .pair{gap:6px}
+  .timeline{gap:8px;margin-top:8px}
+  .toolbar{gap:6px}
+  #tools{gap:6px}
+  button,select{padding:6px 10px;font-size:13px}
+  #read{min-width:0;font-size:12px}
+  .options{gap:6px}
+  .tag,figcaption{top:6px;left:6px;font-size:11px;padding:3px 7px}
+  #right{right:6px;left:auto}
+  #play{min-width:78px}
+  .keyframes{margin-top:16px;padding-top:16px}
+  .keys{display:none}
+}
+@media(max-width:540px) and (orientation:portrait){
+  .pair{grid-template-columns:1fr;max-width:min(100%,45vh);margin:auto}
+  .toolbar small{font-size:12px}
+  #poses small{display:none}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>阿达希尔 · 表情与光照</h1>
+<nav aria-label="相关对照"><a href="Compare.html">材质对照</a><a href="../../../LiNuo/Renders~/Unity/Expressions.html">梨诺的表情 ↗</a></nav>
+</header>
+<section id="deck" aria-label="两种灯光同步播放">
+<div class="pair">
+<figure><video id="studio" muted playsinline preload="auto" src="Ada-Expressions.mp4" controls aria-label="棚拍光"></video><figcaption>棚拍光</figcaption></figure>
+<figure><video id="color" muted playsinline preload="auto" src="Ada-BlueRed.mp4" controls aria-label="画面左蓝右红"></video><figcaption>左蓝 · 右红</figcaption></figure>
+</div>
+<div class="timeline"><input id="time" type="range" min="0" max="0" step="1" value="0" disabled aria-label="两段视频同步定位"><output id="read" for="time">正在读取视频…</output></div>
+<div class="toolbar">
+<div id="tools">
+<button id="play" disabled>同步播放</button>
+<button id="prev" title="左方向键" disabled>上一帧</button>
+<button id="next" title="右方向键" disabled>下一帧</button>
+<select id="rate" disabled aria-label="播放速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value=".75">0.75×</option><option value="1" selected>1×</option></select>
+</div>
+<small id="info">Unity URP　·　30 fps</small>
+</div>
+<p id="notice" role="status"></p>
+</section>
+<section class="keyframes">
+<div class="row"><h2>表情定位</h2><small class="keys">空格播放或暂停　·　← → 逐帧　·　帧号从 0 起算</small></div>
+<div class="options" id="poses" role="group" aria-label="跳到表情帧"></div>
+<p>两次单眼笑分别闭合不同侧的眼睛。逐帧对比视线、眉梢和睫毛，再观察蓝红侧光照到额前银发时的颜色。</p>
+</section>
+<section class="stills">
+<div class="row"><h2>眼睑、眉形与视线</h2><small>拖动分界线对照原始定帧</small></div>
+<div class="options" id="tabs" role="group" aria-label="选择定帧对照"></div>
+<p id="tip"></p>
+<div id="layers">
+<img id="after" src="Expressions/Frame-095.png" alt="右图" draggable="false">
+<img id="before" src="Expressions/Frame-025.png" alt="左图" draggable="false">
+<span class="tag" id="left"></span><span class="tag" id="right"></span><span id="handle" aria-hidden="true">↔</span>
+</div>
+<input aria-label="左右拖动对比画面" type="range" id="split" min="0" max="100" value="42">
+<div class="row"><small>两侧均为棚拍光定帧。图上方标有对应帧号。</small><nav><a id="origL" target="_blank" rel="noopener">左图原片</a><a id="origR" target="_blank" rel="noopener">右图原片</a></nav></div>
+</section>
+<footer><small>同一段动画 · 两组灯光 · 本地播放</small><nav><a href="Ada-Expressions.mp4">棚拍版 MP4</a><a href="Ada-BlueRed.mp4">双色版 MP4</a></nav></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const fps=30, a=$('studio'), b=$('color'), pair=[a,b];
+const seek=$('time'), play=$('play'), speed=$('rate'), note=$('notice');
+const marks=[["平视",0],["自然眨眼",25],["微笑",69],["闭眼笑",95],["惊讶",144],["疑惑",177],["蹙眉",225],["单眼笑",292],["放松",330],["转头",395],["迟疑",431],["回望",478],["反向单眼笑",503]];
+let last=-1, current=-1, playing=false, run=0, raf=0, correction=0;
+function button(parent,label,act){
+  const btn=document.createElement('button');
+  btn.textContent=label;
+  btn.onclick=act;
+  $(parent).appendChild(btn);
+  return btn;
+}
+const stops=marks.map(([label,frame])=>{
+  const btn=button('poses',label,()=>jump(frame));
+  const id=document.createElement('small');
+  id.textContent=String(frame).padStart(3,'0');
+  btn.append(id);
+  btn.disabled=true;
+  return [btn,frame];
+});
+function frameAt(second){
+  return Math.max(0,Math.min(last,Math.floor(second*fps+1e-4)));
+}
+function show(frame){
+  if(frame===current)return;
+  current=frame;
+  seek.value=frame;
+  const label=(frame/fps).toFixed(2)+' s　·　第 '+String(frame).padStart(3,'0')+' 帧';
+  $('read').textContent=label;
+  seek.setAttribute('aria-valuetext',label);
+  for(const [btn,k] of stops)btn.setAttribute('aria-pressed',String(k===frame));
+  $('prev').disabled=frame<=0;
+  $('next').disabled=frame>=last;
+}
+function stopPair(){
+  run++;
+  cancelAnimationFrame(raf);
+  playing=false;
+  for(const v of pair)v.pause();
+  play.textContent='同步播放';
+}
+function jump(index){
+  if(last<0)return;
+  stopPair();
+  const frame=Math.max(0,Math.min(last,Math.round(index)));
+  // 将播放头停在帧内，避开视频时间基取整产生的边界误差。
+  for(const v of pair)v.currentTime=(frame+.2)/fps;
+  show(frame);
+}
+function step(n){jump((playing?frameAt(a.currentTime):current)+n)}
+function setRate(){
+  for(const v of pair)v.playbackRate=Number(speed.value);
+}
+function tick(now){
+  if(!playing)return;
+  show(frameAt(a.currentTime));
+  if(a.ended||b.ended||a.currentTime>=(last+1)/fps){finish();return}
+  const delta=(b.currentTime-a.currentTime)*fps;
+  const base=Number(speed.value);
+  // 主片负责时间轴。小偏差微调副片速率，超过两帧再做一次定位。
+  if(!a.seeking&&!b.seeking&&Math.abs(delta)>2&&now-correction>170){
+    b.currentTime=a.currentTime;
+    b.playbackRate=base;
+    correction=now;
+  }else if(!b.seeking){
+    const rate=Math.abs(delta)>.55?base*(1-.045*Math.sign(delta)):base;
+    if(Math.abs(b.playbackRate-rate)>.001)b.playbackRate=rate;
+  }
+  raf=requestAnimationFrame(tick);
+}
+function finish(){
+  if(!playing)return;
+  jump(last);
+  play.textContent='重新播放';
+}
+async function toggle(){
+  if(last<0)return;
+  if(playing){jump(frameAt(a.currentTime));return}
+  if(current>=last)jump(0);
+  setRate();
+  const thisRun=++run;
+  playing=true;
+  play.textContent='同步暂停';
+  try{
+    await Promise.all(pair.map(v=>v.play()));
+    if(run===thisRun)raf=requestAnimationFrame(tick);
+  }catch(error){
+    // 拖动时上一轮 play() 可能被暂停中断，忽略已过期的回调。
+    if(run!==thisRun)return;
+    jump(current);
+    note.textContent='同步播放未能启动。请重试，或使用页尾链接单独打开视频。';
+  }
+}
+function metadata(){
+  if(pair.some(v=>v.error||v.readyState<1||!Number.isFinite(v.duration)||v.duration<=0))return;
+  const totals=pair.map(v=>Math.round(v.duration*fps));
+  const count=Math.min(...totals);
+  if(!count||last===count-1)return;
+  last=count-1;
+  seek.max=String(last);
+  seek.disabled=play.disabled=speed.disabled=false;
+  for(const [btn,k] of stops)btn.disabled=k>last;
+  const first=a.videoWidth+' × '+a.videoHeight;
+  $('deck').style.setProperty('--aspect',a.videoWidth+'/'+a.videoHeight);
+  $('info').textContent=first+'　·　'+fps+' fps　·　'+count+' 帧　·　'+Number((count/fps).toFixed(2))+' 秒';
+  note.textContent=totals[0]===totals[1]?'':'两段时长不同，进度条仅覆盖共同帧。';
+  jump(0);
+}
+function unavailable(){
+  stopPair();
+  last=-1;
+  for(const btn of document.querySelectorAll('#tools button,#poses button,#rate,#time'))btn.disabled=true;
+  $('read').textContent='视频不可用';
+  note.textContent='未能读取两段本地视频。请确认 MP4 与本页位于同一目录，也可在页尾分别打开。';
+}
+for(const v of pair){
+  v.muted=true;
+  v.controls=false;
+  v.addEventListener('loadedmetadata',metadata);
+  v.addEventListener('durationchange',metadata);
+  v.addEventListener('error',unavailable);
+  v.addEventListener('ended',finish);
+  v.addEventListener('click',toggle);
+}
+play.onclick=toggle;
+$('prev').onclick=()=>step(-1);
+$('next').onclick=()=>step(1);
+speed.onchange=setRate;
+seek.oninput=()=>jump(Number(seek.value));
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden&&playing)jump(frameAt(a.currentTime));
+});
+document.addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||e.target.closest('select,a,#split'))return;
+  if(e.code==='Space'&&!e.target.closest('button')){e.preventDefault();if(!e.repeat)toggle()}
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+    e.preventDefault();
+    step(e.key==='ArrowLeft'?-1:1);
+  }
+});
+if(pair.some(v=>v.error))unavailable();else metadata();
+
+const tabs=$('tabs'), stage=$('layers'), split=$('split');
+function compare(label,one,two,left,right,tip){
+  const btn=button('tabs',label,()=>{
+    for(const c of tabs.children)c.setAttribute('aria-pressed',String(c===btn));
+    $('origL').href=$('before').src='Expressions/'+one+'.png';
+    $('origR').href=$('after').src='Expressions/'+two+'.png';
+    $('before').alt=$('left').textContent=left;
+    $('after').alt=$('right').textContent=right;
+    $('tip').textContent=tip;
+  });
+}
+for(const [label,l,r,tip] of [
+  ['眨眼与笑眼',25,95,'比较眼睑的弧度与嘴角的高度，留意发丝下的睫毛线。'],
+  ['微笑',0,69,'观察嘴角抬起时眼睑和眉毛如何配合。'],
+  ['惊讶与疑惑',144,177,'比较口型、眉形及头部倾斜的变化。'],
+  ['蹙眉',0,225,'沿眉骨观察两侧眉头向内收紧时，刘海下的线条是否连续。'],
+  ['单眼笑',292,330,'对比单眼闭合与回到放松表情的两个时刻。'],
+  ['回正',0,360,'观察第一段动作结束时的头部朝向和眼球位置。']
+]){
+  const fmt=i=>String(i).padStart(3,'0');
+  compare(label,'Frame-'+fmt(l),'Frame-'+fmt(r),'第 '+l+' 帧','第 '+r+' 帧',tip);
+}
+tabs.firstElementChild.click();
+split.oninput=()=>stage.style.setProperty('--x',split.value+'%');
+function slide(e){
+  const r=stage.getBoundingClientRect();
+  split.value=100*(e.clientX-r.left)/r.width;
+  split.oninput();
+}
+stage.onpointerdown=e=>{stage.setPointerCapture(e.pointerId);slide(e)};
+stage.onpointermove=e=>{if(stage.hasPointerCapture(e.pointerId))slide(e)};
+</script>
+</body>
+</html>

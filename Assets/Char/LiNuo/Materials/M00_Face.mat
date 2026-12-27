@@ -1,0 +1,99 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: M00_Face
+  m_Shader: {fileID: 4800000, guid: 09c24d8738fd4bf1899bb138031a1ad3, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: 2000
+  stringTagMap:
+    RenderType: Opaque
+  disabledShaderPasses: []
+  m_LockedProperties:
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BaseMap:
+        m_Texture: {fileID: 2800000, guid: 132fa380f23c44dea81d3871dfa3355e, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _BlushMap:
+        m_Texture: {fileID: 2800000, guid: 67c3eb21b1da4800874f4a4f92b6d640, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _FaceSDF:
+        m_Texture: {fileID: 2800000, guid: a63122dd7089487e914a9c39d520c19c, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _FaceMask:
+        m_Texture: {fileID: 2800000, guid: 863a2e0f92524aa5922d8848667b467f, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _LipMask:
+        m_Texture: {fileID: 2800000, guid: 6737f8dfd81541ff886e482ca53bf87e, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _FringePenumbra: 0.8
+    - _FringeOffsetMM: 3.53
+    - _FringeCast: 0.68
+    - _HairSoftness: 1
+    - _HairBias: 1.12
+    - _HairShadowStrength: 0.235
+    - _Blush: 0
+    - _BlushGain: 1
+    - _FaceDetail: 0.93
+    - _InkWidth: 1.53
+    - _SDFSmooth: 0.78
+    - _Part: 2
+    - _NormalStrength: 0.68
+    - _Metallic: 0.95
+    - _Gloss: 0.97
+    - _Specular: 1
+    - _Occlusion: 0.65
+    - _Reflection: 1.32
+    - _Studio: 1.35
+    - _Sheen: 1.15
+    - _Threshold: 0.035
+    - _Softness: 0.15
+    - _ReceiveShadow: 0.105
+    - _Ambient: 0.85
+    - _Fill: 0.16
+    - _Rim: 0.055
+    - _Contour: 0.32
+    - _SDFBias: -0.022
+    - _SDFFeather: 0.054
+    - _FlipSDF: 0
+    - _Parallax: 0.052
+    - _EyeLight: 0.59
+    - _BandWidth: 0.19
+    - _BandShift: 0.04
+    - _FringeFade: 0.68
+    - _SideLimit: 0.42
+    - _UseAlpha: 0
+    - _Cutoff: 0
+    - _Opacity: 1
+    - _Cull: 0
+    - _SrcBlend: 1
+    - _DstBlend: 0
+    - _ZWrite: 1
+    m_Colors:
+    - _FringeCastTint: {r: 0.78, g: 0.593, b: 0.53, a: 1}
+    - _HairShadowColor: {r: 0.85, g: 0.65, b: 0.59, a: 1}
+    - _BlushUV: {r: 0.50803246, g: 0.44369970, b: -0.00370155, a: 0.52831528}
+    - _BlushTint: {r: 1.14, g: 0.85, b: 1.02, a: 1}
+    - _BaseColor: {r: 1.012, g: 1.086, b: 1.1, a: 1}
+    - _ShadeColor: {r: 0.795, g: 0.697, b: 0.705, a: 1}
+  m_BuildTextureStacks: []
